@@ -24,6 +24,8 @@
 const view = document.getElementById('view');
 const nav = document.getElementById('wallet-nav');
 const field = id => document.getElementById(id);
+const normalizePin = value => value.trim().replace(/[০-৯]/g, digit => String(digit.charCodeAt(0) - '০'.charCodeAt(0)));
+const validPin = pin => /^[0-9]{5}$/.test(pin);
 const initial = {balance:1250000, pin:"12345", account:{name:"Ayesha Rahman",mobile:"01700000000"}, profile:[], history:[
   {id:'seed-1',name:'Demo wallet top-up',amount:250000,type:'credit',at:'2026-12-05T12:10:00Z'},
   {id:'seed-2',name:'Nusrat Ahmed',amount:45000,type:'debit',at:'2026-12-04T14:35:00Z'}
@@ -39,7 +41,10 @@ const transactionTitle={debit:'Send money',payment:'Merchant payment',bill:'Bill
 const completionTitle={debit:'Transfer complete',payment:'Payment complete',bill:'Bill payment complete',credit:'Top-up complete'};
 const storageKey='pulseguard-wallet-v2';
 let wallet=structuredClone(initial);
-try {const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && Number.isInteger(saved.balance) && Array.isArray(saved.history) && Array.isArray(saved.profile)) wallet={...initial,...saved};} catch {}
+try {const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && Number.isInteger(saved.balance) && Array.isArray(saved.history) && Array.isArray(saved.profile)) {
+  const pin=normalizePin(String(saved.pin ?? ''));
+  wallet={...initial,...saved,pin:validPin(pin)?pin:initial.pin};
+ }} catch {}
 let unlocked=false;
 let page='login', pending=null, currentReceipt=null, attempt=null, busy=false, notice='';
 const money=cents=>'৳'+(cents/100).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -59,15 +64,17 @@ function movement(item) {
 const statusField='<div class="status error" role="status"></div>';
 const options=(items,placeholder)=>'<option value="">'+placeholder+'</option>'+items.map(item=>'<option>'+safe(item)+'</option>').join('');
 const amountField='<label for="send-amount">Amount (BDT)</label><input id="send-amount" type="number" inputmode="decimal" min="1" step=".01" required placeholder="0.00">';
-const pinField=(id,label)=>'<label for="'+id+'">'+label+'</label><input id="'+id+'" type="password" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required autocomplete="off">';
+const pinField=(id,label)=>'<label for="'+id+'">'+label+'</label><input id="'+id+'" type="password" inputmode="numeric" maxlength="16" autocomplete="off">';
 function outgoing(kind,title,intro,fields){
  return line(title,intro)+'<form class="card" id="'+kind+'-form">'+fields+amountField+
  '<p class="hint intro">Available '+money(wallet.balance)+'</p>'+statusField+'<button class="primary">Review transaction</button></form>';
 }
 const screens={
  login:()=>'<div class="hero"><h1>Welcome to PulseGuard</h1><p>Sign in to your demo wallet.</p></div>'+
- '<form class="card" id="login-form">'+pinField('login-pin','Wallet PIN')+statusField+
- '<button class="primary">Unlock wallet</button><p class="hint pin-hint">Initial demo PIN <b>12345</b>. If you changed it, enter your new PIN. This PIN is stored in this browser. Use demo details only.</p></form>',
+ '<form class="card" id="login-form" novalidate>'+pinField('login-pin','Wallet PIN')+statusField+
+ '<button class="primary" type="submit">Unlock wallet</button><p class="hint pin-hint">'+
+ (wallet.pin===initial.pin?'Demo PIN <b>12345</b>.':'Enter the PIN you set on this browser. To try the original demo PIN, open the demo in a private tab.')+
+ ' Use demo details only.</p></form>',
  account:()=>line('Account','Manage your demo profile and wallet access.')+
  '<form class="card" id="profile-form"><h2>Personal details</h2><label for="profile-name">Display name</label><input id="profile-name" maxlength="50" required value="'+safe(wallet.account.name)+'"><label for="profile-mobile">Demo mobile number</label><input id="profile-mobile" type="tel" maxlength="22" required value="'+safe(wallet.account.mobile)+'">'+statusField+'<button class="primary">Save profile</button></form>'+
  '<div class="card">'+button('changePin','Change PIN','secondary')+button('security','Behavior verification','secondary')+button('logout','Log out','secondary')+'</div>',
@@ -209,16 +216,18 @@ document.addEventListener('submit',e=>{
  e.preventDefault();
  const fail=message=>{form.querySelector('.status').textContent=message;};
  if(form.id==='login-form'){
-  if(field('login-pin').value!==wallet.pin){fail('Incorrect PIN. Try your current five-digit demo PIN.');return;}
+  const pin=normalizePin(field('login-pin').value);
+  if(!validPin(pin)){fail('Enter a five-digit PIN.');return;}
+  if(pin!==wallet.pin){fail('Incorrect PIN. Try your current five-digit demo PIN.');return;}
   unlocked=true;
   show('home');
   return;
  }
  if(!unlocked||busy)return;
  if(form.id==='pin-form'){
-  const next=field('new-pin').value;
-  if(field('current-pin').value!==wallet.pin){fail('The current PIN is incorrect.');return;}
-  if(!/^[0-9]{5}$/.test(next)||next!==field('confirm-pin').value){fail('Enter and confirm the same five-digit PIN.');return;}
+  const next=normalizePin(field('new-pin').value);
+  if(normalizePin(field('current-pin').value)!==wallet.pin){fail('The current PIN is incorrect.');return;}
+  if(!validPin(next)||next!==normalizePin(field('confirm-pin').value)){fail('Enter and confirm the same five-digit PIN.');return;}
   if(next===wallet.pin){fail('Choose a different PIN.');return;}
   wallet.pin=next;
   write();
