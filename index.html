@@ -8,28 +8,40 @@
 <style>
 :root{--ink:#20143a;--muted:#665a7c;--purple:#6024c7;--line:#e9dff7;--surface:#faf7ff;--green:#136b53}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 12% 10%,#d8c2ff,transparent 60%),#eee4fb;font:16px/1.5 system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9a57ff;outline-offset:3px}button:disabled{opacity:.55;cursor:wait}h1,h2,h3,p{margin:0}h1{font-size:1.85rem;line-height:1.2;letter-spacing:-.045em}h2{font-size:1.15rem;letter-spacing:-.025em}p{color:var(--muted)}.shell{max-width:480px;margin:auto;min-height:100dvh;background:var(--surface);position:relative;box-shadow:0 0 70px #36186e22}header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:#2e105f;color:white}.brand{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:-.02em}.logo,.tile,.icon{display:grid;place-items:center}.logo{width:34px;height:34px;border-radius:12px;background:linear-gradient(140deg,#a96bff,#6a25e1);font-size:21px}.badge{border-radius:99px;padding:4px 10px;font-weight:700;font-size:.78rem;background:#ffffff20;border:1px solid #ffffff30}main{padding:20px 20px 108px}.hero{position:relative;overflow:hidden;color:white;padding:24px;border-radius:26px;background:radial-gradient(circle at 96% 13%,#a35af6 0%,transparent 56%),linear-gradient(130deg,#301071,#6522bf 67%,#4b15a3);box-shadow:0 12px 28px #5b229b3d}.hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #fff3;border-radius:50%;right:-82px;bottom:-86px;box-shadow:0 0 0 24px #ffffff11,0 0 0 52px #ffffff0b;pointer-events:none}.hero p{color:#f3e7ff}.glass{background:#ffffff1f;backdrop-filter:blur(14px);border:1px solid #ffffff47;border-radius:17px;padding:12px;margin-top:18px;display:flex;align-items:center;gap:9px;width:fit-content;color:white;text-align:left;font-weight:650;position:relative;z-index:1}.balance{font-size:2.35rem;font-weight:800;letter-spacing:-.06em;margin:7px 0}.balance-label{font-size:.88rem}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}.tile{gap:7px;border:1px solid var(--line);border-radius:17px;background:#fff;padding:12px 5px;color:var(--ink);font-size:.88rem;font-weight:700}.icon{width:36px;height:36px;flex:none;border-radius:13px;background:#efe3ff;color:#5721ac;font-size:1.15rem}.card{border-radius:22px;background:#fff;border:1px solid var(--line);padding:17px;margin:14px 0;box-shadow:0 4px 16px #3a145a09}.row,.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-title{margin:22px 0 9px}.entry{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:white;color:var(--ink);padding:11px 0;border-bottom:1px solid #f1eaf7}.entry:last-child{border-bottom:0}.entry b{display:block}.entry .value{margin-left:auto;white-space:nowrap;font-weight:750}.entry small,.hint{color:var(--muted);font-size:.86rem}.credit,.success{color:var(--green)}.link{background:transparent;color:#5520a5;font-weight:750;padding:9px 0}.primary,.secondary{width:100%;min-height:48px;border-radius:14px;font-weight:750;margin-top:11px;padding:10px 14px}.primary{color:white;background:linear-gradient(110deg,#672bd2,#8033df);box-shadow:0 5px 13px #6928c52c}.secondary{background:#f0e5ff;color:#502195}.nav{position:fixed;z-index:3;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);background:#faf7fff0;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px max(7px,env(safe-area-inset-bottom))}.nav button{background:transparent;color:#59496e;border-radius:13px;padding:5px;font-size:.81rem;font-weight:700;min-height:52px}.nav button[aria-current="page"]{background:#eee1ff;color:#4e159c}.nav span{display:block;font-size:1.15rem;line-height:1.2}label{display:block;font-weight:700;margin-top:12px}input,select{width:100%;border:1px solid #cdbde4;border-radius:12px;min-height:48px;background:#fff;color:var(--ink);padding:9px 12px;margin-top:5px}.display{font-size:1.65rem;font-weight:800;padding:7px 0}.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:9px 0}.keys button{min-height:43px;border-radius:11px;background:#f1e9fb;color:#3e1b73;font-size:1.06rem;font-weight:800;touch-action:manipulation}.swipe{background:#f5edff;border:2px dashed #a27adc;border-radius:14px;display:grid;place-items:center;min-height:66px;touch-action:none;user-select:none;text-align:center;padding:8px;color:#4e2384;font-weight:720}.status{min-height:1.45em;margin-top:8px;font-size:.9rem}.error{color:#962743}.skeleton{height:14px;border-radius:20px;margin:10px 0;background:linear-gradient(100deg,#efe5fa 20%,#fcf8ff 49%,#efe5fa 78%);background-size:240% 100%;animation:shimmer 1.1s linear infinite}.loading .card{min-height:124px}@keyframes shimmer{to{background-position:-240% 0}}.spinner{width:22px;height:22px;border:3px solid #e5d4fa;border-top-color:#682dd4;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:8px;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.tag{font-size:.8rem;background:#ede3fc;color:#492284;padding:4px 8px;border-radius:20px;white-space:nowrap}.steps{display:flex;gap:6px;margin:14px 0}.steps i{height:5px;flex:1;background:#ece2fa;border-radius:12px}.steps .filled{background:#7131cf}.intro{margin-top:7px}.receipt-value{font-size:2rem;font-weight:800;margin:10px 0}.empty{padding:16px 0}.hidden{display:none}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}@media(min-width:600px){main{padding:23px 24px 105px}}
+.nav[hidden]{display:none}.entry b,.receipt-target{overflow-wrap:anywhere}.entry small{display:block}.entry .value{font-size:.9rem}.entry>span:nth-child(2){min-width:0}.pin-hint{margin-top:14px}.hero h1{margin-bottom:8px}.actions .tile{min-height:77px}
 </style>
 </head>
 <body>
 <div class="shell">
 <header><div class="brand"><span class="logo" aria-hidden="true">∿</span> PulseGuard</div><span class="badge">Demo wallet</span></header>
 <main id="view" tabindex="-1"></main>
-<nav class="nav" aria-label="Wallet navigation">
-<button data-go="home"><span aria-hidden="true">⌂</span>Home</button><button data-go="send"><span aria-hidden="true">↗</span>Send</button><button data-go="activity"><span aria-hidden="true">≡</span>Activity</button><button data-go="security"><span aria-hidden="true">⬡</span>Security</button>
+<nav class="nav" id="wallet-nav" aria-label="Wallet navigation" hidden>
+<button data-go="home"><span aria-hidden="true">⌂</span>Home</button><button data-go="send"><span aria-hidden="true">↗</span>Send</button><button data-go="activity"><span aria-hidden="true">≡</span>Activity</button><button data-go="account"><span aria-hidden="true">●</span>Account</button>
 </nav>
 </div>
 <script>
 'use strict';
 const view = document.getElementById('view');
-const initial = {balance:1250000, profile:[], history:[
+const nav = document.getElementById('wallet-nav');
+const field = id => document.getElementById(id);
+const initial = {balance:1250000, pin:"12345", account:{name:"Ayesha Rahman",mobile:"01700000000"}, profile:[], history:[
   {id:'seed-1',name:'Demo wallet top-up',amount:250000,type:'credit',at:'2026-12-05T12:10:00Z'},
   {id:'seed-2',name:'Nusrat Ahmed',amount:45000,type:'debit',at:'2026-12-04T14:35:00Z'}
 ]};
 const people=['Nusrat Ahmed','Rafi Hasan','Tania Islam'];
+const paymentOptions=['Demo grocery','Demo pharmacy','Demo café'];
+const billOptions=['Electricity','Water','Internet','Gas'];
+const normalizeMobile = input => {
+ const value=input.trim().replace(/[ -]/g,'').replace(/^\+?880/,'0');
+ return /^01[3-9][0-9]{8}$/.test(value)?value:null;
+};
+const transactionTitle={debit:'Send money',payment:'Merchant payment',bill:'Bill payment',credit:'Top-up'};
+const completionTitle={debit:'Transfer complete',payment:'Payment complete',bill:'Bill payment complete',credit:'Top-up complete'};
 const storageKey='pulseguard-wallet-v2';
 let wallet=structuredClone(initial);
-try {const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && Number.isInteger(saved.balance) && Array.isArray(saved.history) && Array.isArray(saved.profile)) wallet=saved;} catch {}
-let page='home', pending=null, currentReceipt=null, attempt=null, busy=false, notice='';
+try {const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && Number.isInteger(saved.balance) && Array.isArray(saved.history) && Array.isArray(saved.profile)) wallet={...initial,...saved};} catch {}
+let unlocked=false;
+let page='login', pending=null, currentReceipt=null, attempt=null, busy=false, notice='';
 const money=cents=>'৳'+(cents/100).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
 const date=at=>new Date(at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Dhaka'});
 const safe=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
@@ -39,36 +51,60 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const ready=()=>wallet.profile.length>=3;
 const button=(action,title,style='primary')=>'<button type="button" class="'+style+'" data-act="'+action+'">'+title+'</button>';
 const line=(title,description)=>'<h1>'+title+'</h1><p class="intro">'+description+'</p>';
+const reference=item=>item.reference?'<p class="receipt-target">Customer reference '+safe(item.reference)+'</p>':'';
 function movement(item) {
  const incoming=item.type==='credit';
- return '<button class="entry" data-receipt="'+safe(item.id)+'"><span class="icon" aria-hidden="true">'+(incoming?'↓':'↗')+'</span><span><b>'+safe(item.name)+'</b><small>'+date(item.at)+'</small></span><span class="value '+(incoming?'credit':'')+'">'+(incoming?'+':'−')+money(item.amount)+'</span></button>';
+ return '<button class="entry" data-receipt="'+safe(item.id)+'"><span class="icon" aria-hidden="true">'+(incoming?'↓':'↗')+'</span><span><b>'+safe(item.name)+'</b><small>'+date(item.at)+' · '+safe(transactionTitle[item.type])+'</small><small>ID '+safe(item.id)+'</small></span><span class="value '+(incoming?'credit':'')+'">'+(incoming?'+':'−')+money(item.amount)+'</span></button>';
+}
+const statusField='<div class="status error" role="status"></div>';
+const options=(items,placeholder)=>'<option value="">'+placeholder+'</option>'+items.map(item=>'<option>'+safe(item)+'</option>').join('');
+const amountField='<label for="send-amount">Amount (BDT)</label><input id="send-amount" type="number" inputmode="decimal" min="1" step=".01" required placeholder="0.00">';
+const pinField=(id,label)=>'<label for="'+id+'">'+label+'</label><input id="'+id+'" type="password" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required autocomplete="off">';
+function outgoing(kind,title,intro,fields){
+ return line(title,intro)+'<form class="card" id="'+kind+'-form">'+fields+amountField+
+ '<p class="hint intro">Available '+money(wallet.balance)+'</p>'+statusField+'<button class="primary">Review transaction</button></form>';
 }
 const screens={
+ login:()=>'<div class="hero"><h1>Welcome to PulseGuard</h1><p>Sign in to your demo wallet.</p></div>'+
+ '<form class="card" id="login-form">'+pinField('login-pin','Wallet PIN')+statusField+
+ '<button class="primary">Unlock wallet</button><p class="hint pin-hint">Initial demo PIN <b>12345</b>. If you changed it, enter your new PIN. This PIN is stored in this browser. Use demo details only.</p></form>',
+ account:()=>line('Account','Manage your demo profile and wallet access.')+
+ '<form class="card" id="profile-form"><h2>Personal details</h2><label for="profile-name">Display name</label><input id="profile-name" maxlength="50" required value="'+safe(wallet.account.name)+'"><label for="profile-mobile">Demo mobile number</label><input id="profile-mobile" type="tel" maxlength="22" required value="'+safe(wallet.account.mobile)+'">'+statusField+'<button class="primary">Save profile</button></form>'+
+ '<div class="card">'+button('changePin','Change PIN','secondary')+button('security','Behavior verification','secondary')+button('logout','Log out','secondary')+'</div>',
+ pin:()=>line('Change PIN','Choose a new five-digit PIN for this demo wallet.')+
+ '<form class="card" id="pin-form">'+pinField('current-pin','Current PIN')+pinField('new-pin','New PIN')+pinField('confirm-pin','Confirm new PIN')+statusField+'<button class="primary">Save new PIN</button>'+button('account','Back to account','secondary')+'</form>',
  home:()=>'<div class="hero"><p class="balance-label">Available demo balance</p><div class="balance">'+money(wallet.balance)+'</div><p>PulseGuard Wallet</p><button class="glass" data-go="security"><span aria-hidden="true">⬡</span> '+(ready()?'Behavior profile enrolled':'Set up transfer protection')+'</button></div>'+
- '<div class="actions"><button class="tile" data-go="send"><span class="icon" aria-hidden="true">↗</span>Send money</button><button class="tile" data-go="topup"><span class="icon" aria-hidden="true">＋</span>Top up</button><button class="tile" data-go="activity"><span class="icon" aria-hidden="true">≡</span>History</button></div>'+
+ '<div class="actions"><button class="tile" data-go="send"><span class="icon" aria-hidden="true">↗</span>Send money</button><button class="tile" data-go="topup"><span class="icon" aria-hidden="true">＋</span>Top up</button><button class="tile" data-go="payment"><span class="icon" aria-hidden="true">▣</span>Payment</button><button class="tile" data-go="bill"><span class="icon" aria-hidden="true">▤</span>Pay bill</button><button class="tile" data-go="activity"><span class="icon" aria-hidden="true">≡</span>History</button><button class="tile" data-go="account"><span class="icon" aria-hidden="true">●</span>Account</button></div>'+
  '<div class="section-title"><h2>Recent activity</h2><button class="link" data-go="activity">View all</button></div><div class="card">'+wallet.history.slice(0,3).map(movement).join('')+'</div>'+
  '<p class="hint">Simulated funds and demo contacts. SDG 8 · Target 8.10</p>',
- send:()=>line('Send money','Choose a demo contact and enter an amount.')+
- '<form class="card" id="send-form"><label for="recipient">Recipient</label><select id="recipient" required><option value="">Choose a contact</option>'+people.map(name=>'<option>'+name+'</option>').join('')+'</select><label for="send-amount">Amount (BDT)</label><input id="send-amount" type="number" inputmode="decimal" min="1" step=".01" required placeholder="0.00"><p class="hint intro">Available '+money(wallet.balance)+'</p><div class="status error" role="status"></div><button class="primary">Review transfer</button></form>',
+ send:()=>outgoing('send','Send money','Choose a demo contact or enter a Bangladesh mobile number.',
+ '<label for="recipient">Saved contacts</label><select id="recipient">'+options(people,'Choose a contact')+'</select>'+
+ '<label for="recipient-number">Or enter a mobile number</label><input id="recipient-number" type="tel" maxlength="22" placeholder="01XXXXXXXXX">'),
+ payment:()=>outgoing('payment','Merchant payment','Pay a demo merchant from your wallet balance.',
+ '<label for="merchant">Merchant</label><select id="merchant" required>'+options(paymentOptions,'Choose a merchant')+'</select>'),
+ bill:()=>outgoing('bill','Pay bill','Select a demo service and enter a customer reference.',
+ '<label for="biller">Service</label><select id="biller" required>'+options(billOptions,'Choose a service')+'</select>'+
+ '<label for="bill-reference">Customer reference</label><input id="bill-reference" maxlength="30" required placeholder="Demo reference">'),
  topup:()=>line('Top up','Add simulated funds to your demo balance.')+'<form class="card" id="topup-form"><label for="topup-amount">Amount (BDT)</label><input id="topup-amount" type="number" inputmode="decimal" min="1" max="50000" step=".01" required placeholder="0.00"><button class="primary">Add demo funds</button></form>',
- review:()=>line('Review transfer','Confirm the recipient and amount before verifying.')+'<div class="card"><p>Sending to</p><h2>'+safe(pending.name)+'</h2><div class="receipt-value">'+money(pending.amount)+'</div>'+button('verify','Continue to verification')+button('edit','Edit transfer','secondary')+'</div>',
+ review:()=>line('Review transaction','Confirm the details before verifying.')+'<div class="card"><p>'+transactionTitle[pending.type]+'</p><h2 class="receipt-target">'+safe(pending.name)+'</h2>'+reference(pending)+'<div class="receipt-value">'+money(pending.amount)+'</div>'+button('verify','Continue to verification')+button('edit','Edit details','secondary')+'</div>',
  security:()=>line('Transfer protection','Create a profile from the way you tap and swipe.')+'<div class="card"><div class="row"><h2>Behavior profile</h2><span class="tag">'+(ready()?'Enrolled':'Setup needed')+'</span></div><div class="steps" aria-label="'+wallet.profile.length+' of 3 samples saved">'+[0,1,2].map(i=>'<i class="'+(i<wallet.profile.length?'filled':'')+'"></i>').join('')+'</div><p>'+wallet.profile.length+' of 3 practice samples saved on this browser.</p>'+(!ready()?button('enroll','Start practice'):button('resetProfile','Reset profile','secondary'))+'</div><div class="card"><h2>How verification works</h2><p class="intro">PulseGuard compares tap duration, rhythm, and swipe speed with your practice samples. Uncertain attempts use an extra demo check.</p><p class="hint intro">This prototype stores sample features locally. Use demo interactions only.</p></div>',
  enroll:()=>challenge(true),
  verify:()=>challenge(false),
- stepup:()=>line('Extra verification','The behavior check needs a second step.')+'<form class="card" id="stepup-form"><p>Use the sandbox code <b>246810</b> to try the recovery flow.</p><label for="demo-code">Demo verification code</label><input id="demo-code" inputmode="numeric" maxlength="6" required><div class="status error" role="status"></div><button class="primary">Verify and send</button>'+button('cancel','Cancel transfer','secondary')+'</form>',
- receipt:()=>line(currentReceipt.type==='credit'?'Top-up complete':'Transfer complete','Demo transaction receipt')+'<div class="card"><div class="tag" style="display:inline-block">Completed</div><div class="receipt-value">'+money(currentReceipt.amount)+'</div><h2>'+safe(currentReceipt.name)+'</h2><p>'+date(currentReceipt.at)+'</p><p class="hint intro">Reference '+safe(currentReceipt.id)+'</p>'+button('home','Back to wallet')+'</div>',
- activity:()=>line('Activity','Review and open receipts for demo transactions.')+'<div class="card"><label for="filter">Show</label><select id="filter"><option value="all">All transactions</option><option value="debit">Money sent</option><option value="credit">Top-ups</option></select><div id="entries">'+wallet.history.map(movement).join('')+'</div></div>'
+ stepup:()=>line('Extra verification','The behavior check needs a second step.')+'<form class="card" id="stepup-form"><p>Use the sandbox code <b>246810</b> to try the recovery flow.</p><label for="demo-code">Demo verification code</label><input id="demo-code" inputmode="numeric" maxlength="6" required><div class="status error" role="status"></div><button class="primary">Verify and complete</button>'+button('cancel','Cancel transaction','secondary')+'</form>',
+ receipt:()=>line(completionTitle[currentReceipt.type],'Demo transaction receipt')+'<div class="card"><div class="tag" style="display:inline-block">Completed</div><div class="receipt-value">'+money(currentReceipt.amount)+'</div><h2 class="receipt-target">'+safe(currentReceipt.name)+'</h2>'+reference(currentReceipt)+'<p>'+date(currentReceipt.at)+'</p><p class="hint intro">Transaction ID '+safe(currentReceipt.id)+'</p>'+button('home','Back to wallet')+'</div>',
+ activity:()=>line('Activity','Review and open receipts for demo transactions.')+'<div class="card"><label for="filter">Show</label><select id="filter"><option value="all">All transactions</option><option value="debit">Money sent</option><option value="credit">Top-ups</option><option value="payment">Merchant payments</option><option value="bill">Bill payments</option></select><div id="entries">'+wallet.history.map(movement).join('')+'</div></div>'
 };
 function challenge(isEnroll){
- const title=isEnroll?'Practice '+(wallet.profile.length+1)+' of 3':'Verify transfer';
+ const title=isEnroll?'Practice '+(wallet.profile.length+1)+' of 3':'Verify transaction';
  const back=isEnroll?'security':'cancel';
- return line(title,'Tap the digits 2, 4, 5, 0, then swipe right.')+'<div class="card"><div class="display" id="digits" aria-live="polite">—</div><div class="keys" aria-label="Practice keypad">'+[1,2,3,4,5,6,7,8,9,0].map(n=>'<button data-key="'+n+'" type="button">'+n+'</button>').join('')+'<button data-act="clear" type="button">Clear</button></div><div class="swipe" id="gesture">Swipe right here</div><p class="status" id="challenge-status" role="status"></p><button class="primary" id="check" data-act="check" disabled>'+(isEnroll?'Save practice sample':'Check and continue')+'</button>'+(!isEnroll?button('stepup','Use demo code instead','secondary'):'')+button(back,isEnroll?'Back to security':'Cancel transfer','secondary')+'</div>';
+ return line(title,'Tap the digits 2, 4, 5, 0, then swipe right.')+'<div class="card"><div class="display" id="digits" aria-live="polite">—</div><div class="keys" aria-label="Practice keypad">'+[1,2,3,4,5,6,7,8,9,0].map(n=>'<button data-key="'+n+'" type="button">'+n+'</button>').join('')+'<button data-act="clear" type="button">Clear</button></div><div class="swipe" id="gesture">Swipe right here</div><p class="status" id="challenge-status" role="status"></p><button class="primary" id="check" data-act="check" disabled>'+(isEnroll?'Save practice sample':'Check and continue')+'</button>'+(!isEnroll?button('stepup','Use demo code instead','secondary'):'')+button(back,isEnroll?'Back to security':'Cancel transaction','secondary')+'</div>';
 }
 function show(next,{focus=true,keepTransfer=false}={}){
- page=next;
+ page=unlocked?next:'login';
+ nav.hidden=!unlocked;
  if(!keepTransfer && !['review','verify','stepup'].includes(page)) pending=null;
  document.querySelectorAll('[data-go]').forEach(node=>node.removeAttribute('aria-current'));
- const tab=['enroll','security'].includes(page)?'security':['verify','review','stepup'].includes(page)?'send':page;
+ const tab=['enroll','security','pin','account'].includes(page)?'account':['verify','review','stepup'].includes(page)?'send':page;
  document.querySelector('.nav [data-go="'+tab+'"]')?.setAttribute('aria-current','page');
  view.innerHTML=screens[page]();
  if(notice){const box=document.createElement('p');box.className='card success';box.setAttribute('role','status');box.textContent=notice;view.prepend(box);notice='';}
@@ -101,10 +137,10 @@ function updateChallenge(message=''){
  document.getElementById('challenge-status').textContent=message;
  check.disabled=attempt.digits!=='2450'||!attempt.swipe;
 }
-function finishTransaction(name,amount,type){
- if(type==='debit' && amount>wallet.balance){notice='The wallet has insufficient demo funds.';show('send');return;}
+function finishTransaction({name,amount,type,reference}){
+ if(type!=='credit' && amount>wallet.balance){notice='The wallet has insufficient demo funds.';show('send');return;}
  const at=new Date().toISOString();
- currentReceipt={id:'PG-'+Date.now().toString(36).toUpperCase(),name,amount,type,at};
+ currentReceipt={id:'PG-'+crypto.getRandomValues(new Uint32Array(2)).join('-'),name,amount,type,reference,at};
  wallet.balance+=type==='credit'?amount:-amount;
  wallet.history.unshift(currentReceipt);
  write();show('receipt');
@@ -131,11 +167,11 @@ async function check(){
  busy=false;
  view.removeAttribute('aria-busy');
  document.querySelectorAll('.nav button').forEach(node=>node.disabled=false);
- if(distance<=.45)finishTransaction(pending.name,pending.amount,'debit');else show('stepup');
+ if(distance<=.45)finishTransaction(pending);else show('stepup');
 }
 document.addEventListener('click',e=>{
  const target=e.target.closest('button');
- if(!target||busy)return;
+ if(!target||busy||!unlocked)return;
  if(target.dataset.go){show(target.dataset.go);return;}
  if(target.dataset.receipt){currentReceipt=wallet.history.find(x=>x.id===target.dataset.receipt);if(currentReceipt)show('receipt');return;}
  if(target.dataset.key!==undefined && attempt.digits.length<4){
@@ -151,24 +187,80 @@ document.addEventListener('click',e=>{
  if(act==='clear'){attempt.digits='';attempt.taps=[];updateChallenge();}
  if(act==='check')void check();
  if(act==='cancel'||act==='home')show('home');
- if(act==='edit'){const old=pending;show('send');document.getElementById('recipient').value=old.name;document.getElementById('send-amount').value=(old.amount/100).toFixed(2);}
+ if(act==='edit'){
+  const old=pending;
+  show(old.type==='debit'?'send':old.type);
+  field('send-amount').value=(old.amount/100).toFixed(2);
+  if(old.type==='debit') field(people.includes(old.name)?'recipient':'recipient-number').value=old.name;
+  if(old.type==='payment') field('merchant').value=old.name;
+  if(old.type==='bill'){field('biller').value=old.name;field('bill-reference').value=old.reference;}
+ }
+ if(act==='account')show('account');
+ if(act==='changePin')show('pin');
+ if(act==='logout'){
+  unlocked=false;currentReceipt=null;attempt=null;show('login');
+ }
  if(act==='security')show('security');
  if(act==='stepup')show('stepup');
  if(act==='resetProfile'&&window.confirm('Remove all three practice samples from this browser?')){wallet.profile=[];write();show('security');}
 });
 document.addEventListener('submit',e=>{
- if(!['send-form','topup-form','stepup-form'].includes(e.target.id))return;
+ const form=e.target;
  e.preventDefault();
- const isTop=e.target.id==='topup-form';
- if(e.target.id==='stepup-form'){
-  if(document.getElementById('demo-code').value.trim()!=='246810'){e.target.querySelector('.status').textContent='Enter the six-digit demo code shown above.';return;}
-  finishTransaction(pending.name,pending.amount,'debit');return;
+ const fail=message=>{form.querySelector('.status').textContent=message;};
+ if(form.id==='login-form'){
+  if(field('login-pin').value!==wallet.pin){fail('Incorrect PIN. Try your current five-digit demo PIN.');return;}
+  unlocked=true;
+  show('home');
+  return;
  }
- const cents=Math.round(Number(document.getElementById(isTop?'topup-amount':'send-amount').value)*100);
- if(!Number.isSafeInteger(cents)||cents<100)return;
- if(isTop){finishTransaction('Demo wallet top-up',cents,'credit');return;}
- if(cents>wallet.balance){e.target.querySelector('.status').textContent='Enter an amount within your demo balance.';return;}
- pending={amount:cents,name:document.getElementById('recipient').value};show('review');
+ if(!unlocked||busy)return;
+ if(form.id==='pin-form'){
+  const next=field('new-pin').value;
+  if(field('current-pin').value!==wallet.pin){fail('The current PIN is incorrect.');return;}
+  if(!/^[0-9]{5}$/.test(next)||next!==field('confirm-pin').value){fail('Enter and confirm the same five-digit PIN.');return;}
+  if(next===wallet.pin){fail('Choose a different PIN.');return;}
+  wallet.pin=next;
+  write();
+  notice='Wallet PIN updated.';
+  show('account');
+  return;
+ }
+ if(form.id==='profile-form'){
+  const name=field('profile-name').value.trim();
+  const mobile=normalizeMobile(field('profile-mobile').value);
+  if(!name||!mobile){fail('Enter a display name and a valid Bangladesh mobile number.');return;}
+  wallet.account={name,mobile};
+  write();
+  notice='Profile saved.';
+  show('account');
+  return;
+ }
+ if(form.id==='stepup-form'){
+  if(field('demo-code').value.trim()!=='246810'){fail('Enter the six-digit demo code shown above.');return;}
+  finishTransaction(pending);
+  return;
+ }
+ const type={'send-form':'debit','payment-form':'payment','bill-form':'bill','topup-form':'credit'}[form.id];
+ if(!type)return;
+ const amount=Math.round(Number(field(type==='credit'?'topup-amount':'send-amount').value)*100);
+ if(!Number.isSafeInteger(amount)||amount<100)return;
+ if(type==='credit'){finishTransaction({name:'Demo wallet top-up',amount,type});return;}
+ if(amount>wallet.balance){fail('Enter an amount within your demo balance.');return;}
+ let name, reference;
+ if(type==='debit'){
+  const typed=field('recipient-number').value.trim();
+  name=typed?normalizeMobile(typed):field('recipient').value;
+  if(!name){fail('Choose a contact or enter a valid Bangladesh mobile number, such as 01712345678.');return;}
+ }
+ if(type==='payment')name=field('merchant').value;
+ if(type==='bill'){
+  name=field('biller').value;
+  reference=field('bill-reference').value.trim();
+  if(!reference){fail('Enter a customer reference for this bill.');return;}
+ }
+ pending={amount,name,type,reference};
+ show('review');
 });
 document.addEventListener('change',e=>{
  if(e.target.id!=='filter')return;
@@ -177,7 +269,7 @@ document.addEventListener('change',e=>{
 });
 view.className='loading';view.setAttribute('aria-busy','true');
 view.innerHTML='<div class="hero"><div class="skeleton" style="width:34%"></div><div class="skeleton" style="width:60%;height:30px"></div></div><div class="card"><div class="skeleton"></div><div class="skeleton" style="width:76%"></div></div><p role="status">Loading demo wallet…</p>';
-setTimeout(()=>{view.className='';view.removeAttribute('aria-busy');if(page==='home')show('home',{focus:false});},320);
+setTimeout(()=>{view.className='';view.removeAttribute('aria-busy');if(!unlocked)show('login',{focus:false});},320);
 </script>
 </body>
 </html>
