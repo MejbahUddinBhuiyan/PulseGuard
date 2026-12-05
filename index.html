@@ -1,115 +1,183 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PulseGuard | Transfer demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#38117f">
+<title>PulseGuard Wallet</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0c1b2a;color:#f4f8fc;font:16px system-ui;line-height:1.5}main{max-width:580px;padding:30px 20px;margin:auto}h1{margin:0;color:#5fe2c0}section{background:#172d40;padding:20px;border-radius:18px}label,input{display:block;width:100%}input,button{font:inherit;padding:10px;border-radius:9px;border:1px solid #7894aa}input{margin:8px 0}button{background:#5fe2c0;color:#0c1b2a;cursor:pointer;margin:6px 4px 0 0}button:disabled{opacity:.5;cursor:default}#pad{touch-action:none;display:grid;place-items:center;min-height:85px;border:2px dashed #5fe2c0;border-radius:12px;margin:16px 0;text-align:center;user-select:none}#amount{font-size:1.6rem;min-height:2.5rem}.keys{display:grid;grid-template-columns:repeat(3,1fr)}p{margin:10px 0 16px}
+:root{--ink:#20143a;--muted:#665a7c;--purple:#6024c7;--line:#e9dff7;--surface:#faf7ff;--green:#136b53}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 12% 10%,#d8c2ff,transparent 60%),#eee4fb;font:16px/1.5 system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9a57ff;outline-offset:3px}button:disabled{opacity:.55;cursor:wait}h1,h2,h3,p{margin:0}h1{font-size:1.85rem;line-height:1.2;letter-spacing:-.045em}h2{font-size:1.15rem;letter-spacing:-.025em}p{color:var(--muted)}.shell{max-width:480px;margin:auto;min-height:100dvh;background:var(--surface);position:relative;box-shadow:0 0 70px #36186e22}header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:#2e105f;color:white}.brand{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:-.02em}.logo,.tile,.icon{display:grid;place-items:center}.logo{width:34px;height:34px;border-radius:12px;background:linear-gradient(140deg,#a96bff,#6a25e1);font-size:21px}.badge{border-radius:99px;padding:4px 10px;font-weight:700;font-size:.78rem;background:#ffffff20;border:1px solid #ffffff30}main{padding:20px 20px 108px}.hero{position:relative;overflow:hidden;color:white;padding:24px;border-radius:26px;background:radial-gradient(circle at 96% 13%,#a35af6 0%,transparent 56%),linear-gradient(130deg,#301071,#6522bf 67%,#4b15a3);box-shadow:0 12px 28px #5b229b3d}.hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #fff3;border-radius:50%;right:-82px;bottom:-86px;box-shadow:0 0 0 24px #ffffff11,0 0 0 52px #ffffff0b;pointer-events:none}.hero p{color:#f3e7ff}.glass{background:#ffffff1f;backdrop-filter:blur(14px);border:1px solid #ffffff47;border-radius:17px;padding:12px;margin-top:18px;display:flex;align-items:center;gap:9px;width:fit-content;color:white;text-align:left;font-weight:650;position:relative;z-index:1}.balance{font-size:2.35rem;font-weight:800;letter-spacing:-.06em;margin:7px 0}.balance-label{font-size:.88rem}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}.tile{gap:7px;border:1px solid var(--line);border-radius:17px;background:#fff;padding:12px 5px;color:var(--ink);font-size:.88rem;font-weight:700}.icon{width:36px;height:36px;flex:none;border-radius:13px;background:#efe3ff;color:#5721ac;font-size:1.15rem}.card{border-radius:22px;background:#fff;border:1px solid var(--line);padding:17px;margin:14px 0;box-shadow:0 4px 16px #3a145a09}.row,.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-title{margin:22px 0 9px}.entry{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:white;color:var(--ink);padding:11px 0;border-bottom:1px solid #f1eaf7}.entry:last-child{border-bottom:0}.entry b{display:block}.entry .value{margin-left:auto;white-space:nowrap;font-weight:750}.entry small,.hint{color:var(--muted);font-size:.86rem}.credit,.success{color:var(--green)}.link{background:transparent;color:#5520a5;font-weight:750;padding:9px 0}.primary,.secondary{width:100%;min-height:48px;border-radius:14px;font-weight:750;margin-top:11px;padding:10px 14px}.primary{color:white;background:linear-gradient(110deg,#672bd2,#8033df);box-shadow:0 5px 13px #6928c52c}.secondary{background:#f0e5ff;color:#502195}.nav{position:fixed;z-index:3;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);background:#faf7fff0;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px max(7px,env(safe-area-inset-bottom))}.nav button{background:transparent;color:#59496e;border-radius:13px;padding:5px;font-size:.81rem;font-weight:700;min-height:52px}.nav button[aria-current="page"]{background:#eee1ff;color:#4e159c}.nav span{display:block;font-size:1.15rem;line-height:1.2}label{display:block;font-weight:700;margin-top:12px}input,select{width:100%;border:1px solid #cdbde4;border-radius:12px;min-height:48px;background:#fff;color:var(--ink);padding:9px 12px;margin-top:5px}.display{font-size:1.65rem;font-weight:800;padding:7px 0}.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:9px 0}.keys button{min-height:43px;border-radius:11px;background:#f1e9fb;color:#3e1b73;font-size:1.06rem;font-weight:800;touch-action:manipulation}.swipe{background:#f5edff;border:2px dashed #a27adc;border-radius:14px;display:grid;place-items:center;min-height:66px;touch-action:none;user-select:none;text-align:center;padding:8px;color:#4e2384;font-weight:720}.status{min-height:1.45em;margin-top:8px;font-size:.9rem}.error{color:#962743}.skeleton{height:14px;border-radius:20px;margin:10px 0;background:linear-gradient(100deg,#efe5fa 20%,#fcf8ff 49%,#efe5fa 78%);background-size:240% 100%;animation:shimmer 1.1s linear infinite}.loading .card{min-height:124px}@keyframes shimmer{to{background-position:-240% 0}}.spinner{width:22px;height:22px;border:3px solid #e5d4fa;border-top-color:#682dd4;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:8px;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.tag{font-size:.8rem;background:#ede3fc;color:#492284;padding:4px 8px;border-radius:20px;white-space:nowrap}.steps{display:flex;gap:6px;margin:14px 0}.steps i{height:5px;flex:1;background:#ece2fa;border-radius:12px}.steps .filled{background:#7131cf}.intro{margin-top:7px}.receipt-value{font-size:2rem;font-weight:800;margin:10px 0}.empty{padding:16px 0}.hidden{display:none}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}@media(min-width:600px){main{padding:23px 24px 105px}}
 </style>
-<main>
-<h1>PulseGuard</h1>
-<p>Behavioral biometrics for mobile wallets · SDG 8.10</p>
-<section>
-<h2 id="mode">Enroll your tap and swipe pattern</h2>
-<p id="instruction">Complete three practice samples. Each time, tap 2, 4, 5, 0 on the keypad, then swipe across the confirmation area.</p>
-<div id="amount" aria-live="polite">৳ —</div>
-<div class="keys" id="keypad" aria-label="Amount keypad"></div>
-<div id="pad">Swipe horizontally here →</div>
-<button id="evaluate" disabled>Save sample</button>
-<button id="clear">Clear attempt</button>
-<button id="reset">Reset enrollment</button>
-<p id="status" role="status">0 of 3 practice samples saved.</p>
-</section>
-<p>This browser demo uses a fixed practice amount. It handles no real money, PINs, or accounts. Reloading clears the session.</p>
-</main>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><span class="logo" aria-hidden="true">∿</span> PulseGuard</div><span class="badge">Demo wallet</span></header>
+<main id="view" tabindex="-1"></main>
+<nav class="nav" aria-label="Wallet navigation">
+<button data-go="home"><span aria-hidden="true">⌂</span>Home</button><button data-go="send"><span aria-hidden="true">↗</span>Send</button><button data-go="activity"><span aria-hidden="true">≡</span>Activity</button><button data-go="security"><span aria-hidden="true">⬡</span>Security</button>
+</nav>
+</div>
 <script>
-const el = id => document.getElementById(id);
-const samples = [];
-let digits = '', presses = [], swipe, start;
-const now = () => performance.now();
-const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
-function render() {
-  const enrolled = samples.length >= 3;
-  el('mode').textContent = enrolled ? 'Evaluate a practice transfer' : 'Enroll your tap and swipe pattern';
-  if (enrolled) el('instruction').textContent = 'Tap 2, 4, 5, 0 and swipe again. Compare the result when the same person or another volunteer takes a turn.';
-  el('amount').textContent = '৳ ' + (digits || '—');
-  el('evaluate').textContent = enrolled ? 'Evaluate transfer' : 'Save sample';
-  el('evaluate').disabled = digits !== '2450' || !swipe;
-  el('pad').textContent = swipe ? 'Swipe captured ✓' : 'Swipe horizontally here →';
+'use strict';
+const view = document.getElementById('view');
+const initial = {balance:1250000, profile:[], history:[
+  {id:'seed-1',name:'Demo wallet top-up',amount:250000,type:'credit',at:'2026-12-05T12:10:00Z'},
+  {id:'seed-2',name:'Nusrat Ahmed',amount:45000,type:'debit',at:'2026-12-04T14:35:00Z'}
+]};
+const people=['Nusrat Ahmed','Rafi Hasan','Tania Islam'];
+const storageKey='pulseguard-wallet-v2';
+let wallet=structuredClone(initial);
+try {const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && Number.isInteger(saved.balance) && Array.isArray(saved.history) && Array.isArray(saved.profile)) wallet=saved;} catch {}
+let page='home', pending=null, currentReceipt=null, attempt=null, busy=false, notice='';
+const money=cents=>'৳'+(cents/100).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
+const date=at=>new Date(at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Dhaka'});
+const safe=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+const mean=items=>items.reduce((total,x)=>total+x,0)/items.length;
+const write=()=>{try{localStorage.setItem(storageKey,JSON.stringify(wallet));}catch{}};
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const ready=()=>wallet.profile.length>=3;
+const button=(action,title,style='primary')=>'<button type="button" class="'+style+'" data-act="'+action+'">'+title+'</button>';
+const line=(title,description)=>'<h1>'+title+'</h1><p class="intro">'+description+'</p>';
+function movement(item) {
+ const incoming=item.type==='credit';
+ return '<button class="entry" data-receipt="'+safe(item.id)+'"><span class="icon" aria-hidden="true">'+(incoming?'↓':'↗')+'</span><span><b>'+safe(item.name)+'</b><small>'+date(item.at)+'</small></span><span class="value '+(incoming?'credit':'')+'">'+(incoming?'+':'−')+money(item.amount)+'</span></button>';
 }
-function clearAttempt() {
-  digits = '';
-  presses = [];
-  swipe = start = undefined;
-  render();
+const screens={
+ home:()=>'<div class="hero"><p class="balance-label">Available demo balance</p><div class="balance">'+money(wallet.balance)+'</div><p>PulseGuard Wallet</p><button class="glass" data-go="security"><span aria-hidden="true">⬡</span> '+(ready()?'Behavior profile enrolled':'Set up transfer protection')+'</button></div>'+
+ '<div class="actions"><button class="tile" data-go="send"><span class="icon" aria-hidden="true">↗</span>Send money</button><button class="tile" data-go="topup"><span class="icon" aria-hidden="true">＋</span>Top up</button><button class="tile" data-go="activity"><span class="icon" aria-hidden="true">≡</span>History</button></div>'+
+ '<div class="section-title"><h2>Recent activity</h2><button class="link" data-go="activity">View all</button></div><div class="card">'+wallet.history.slice(0,3).map(movement).join('')+'</div>'+
+ '<p class="hint">Simulated funds and demo contacts. SDG 8 · Target 8.10</p>',
+ send:()=>line('Send money','Choose a demo contact and enter an amount.')+
+ '<form class="card" id="send-form"><label for="recipient">Recipient</label><select id="recipient" required><option value="">Choose a contact</option>'+people.map(name=>'<option>'+name+'</option>').join('')+'</select><label for="send-amount">Amount (BDT)</label><input id="send-amount" type="number" inputmode="decimal" min="1" step=".01" required placeholder="0.00"><p class="hint intro">Available '+money(wallet.balance)+'</p><div class="status error" role="status"></div><button class="primary">Review transfer</button></form>',
+ topup:()=>line('Top up','Add simulated funds to your demo balance.')+'<form class="card" id="topup-form"><label for="topup-amount">Amount (BDT)</label><input id="topup-amount" type="number" inputmode="decimal" min="1" max="50000" step=".01" required placeholder="0.00"><button class="primary">Add demo funds</button></form>',
+ review:()=>line('Review transfer','Confirm the recipient and amount before verifying.')+'<div class="card"><p>Sending to</p><h2>'+safe(pending.name)+'</h2><div class="receipt-value">'+money(pending.amount)+'</div>'+button('verify','Continue to verification')+button('edit','Edit transfer','secondary')+'</div>',
+ security:()=>line('Transfer protection','Create a profile from the way you tap and swipe.')+'<div class="card"><div class="row"><h2>Behavior profile</h2><span class="tag">'+(ready()?'Enrolled':'Setup needed')+'</span></div><div class="steps" aria-label="'+wallet.profile.length+' of 3 samples saved">'+[0,1,2].map(i=>'<i class="'+(i<wallet.profile.length?'filled':'')+'"></i>').join('')+'</div><p>'+wallet.profile.length+' of 3 practice samples saved on this browser.</p>'+(!ready()?button('enroll','Start practice'):button('resetProfile','Reset profile','secondary'))+'</div><div class="card"><h2>How verification works</h2><p class="intro">PulseGuard compares tap duration, rhythm, and swipe speed with your practice samples. Uncertain attempts use an extra demo check.</p><p class="hint intro">This prototype stores sample features locally. Use demo interactions only.</p></div>',
+ enroll:()=>challenge(true),
+ verify:()=>challenge(false),
+ stepup:()=>line('Extra verification','The behavior check needs a second step.')+'<form class="card" id="stepup-form"><p>Use the sandbox code <b>246810</b> to try the recovery flow.</p><label for="demo-code">Demo verification code</label><input id="demo-code" inputmode="numeric" maxlength="6" required><div class="status error" role="status"></div><button class="primary">Verify and send</button>'+button('cancel','Cancel transfer','secondary')+'</form>',
+ receipt:()=>line(currentReceipt.type==='credit'?'Top-up complete':'Transfer complete','Demo transaction receipt')+'<div class="card"><div class="tag" style="display:inline-block">Completed</div><div class="receipt-value">'+money(currentReceipt.amount)+'</div><h2>'+safe(currentReceipt.name)+'</h2><p>'+date(currentReceipt.at)+'</p><p class="hint intro">Reference '+safe(currentReceipt.id)+'</p>'+button('home','Back to wallet')+'</div>',
+ activity:()=>line('Activity','Review and open receipts for demo transactions.')+'<div class="card"><label for="filter">Show</label><select id="filter"><option value="all">All transactions</option><option value="debit">Money sent</option><option value="credit">Top-ups</option></select><div id="entries">'+wallet.history.map(movement).join('')+'</div></div>'
+};
+function challenge(isEnroll){
+ const title=isEnroll?'Practice '+(wallet.profile.length+1)+' of 3':'Verify transfer';
+ const back=isEnroll?'security':'cancel';
+ return line(title,'Tap the digits 2, 4, 5, 0, then swipe right.')+'<div class="card"><div class="display" id="digits" aria-live="polite">—</div><div class="keys" aria-label="Practice keypad">'+[1,2,3,4,5,6,7,8,9,0].map(n=>'<button data-key="'+n+'" type="button">'+n+'</button>').join('')+'<button data-act="clear" type="button">Clear</button></div><div class="swipe" id="gesture">Swipe right here</div><p class="status" id="challenge-status" role="status"></p><button class="primary" id="check" data-act="check" disabled>'+(isEnroll?'Save practice sample':'Check and continue')+'</button>'+(!isEnroll?button('stepup','Use demo code instead','secondary'):'')+button(back,isEnroll?'Back to security':'Cancel transfer','secondary')+'</div>';
 }
-for (const digit of '1234567890') {
-  const button = document.createElement('button');
-  button.textContent = digit;
-  let down;
-  button.onpointerdown = () => { down = now(); };
-  button.onpointercancel = () => { down = undefined; };
-  button.onclick = () => {
-    if (digits.length === 4) return;
-    const up = now();
-    if (down === undefined) {
-      el('status').textContent = 'Use the touch or mouse keypad for this demo.';
-      return;
-    }
-    presses.push({down, up});
-    down = undefined;
-    digits += digit;
-    if (digits.length === 4 && digits !== '2450') el('status').textContent = 'Clear the attempt and enter 2450.';
-    render();
-  };
-  el('keypad').append(button);
+function show(next,{focus=true,keepTransfer=false}={}){
+ page=next;
+ if(!keepTransfer && !['review','verify','stepup'].includes(page)) pending=null;
+ document.querySelectorAll('[data-go]').forEach(node=>node.removeAttribute('aria-current'));
+ const tab=['enroll','security'].includes(page)?'security':['verify','review','stepup'].includes(page)?'send':page;
+ document.querySelector('.nav [data-go="'+tab+'"]')?.setAttribute('aria-current','page');
+ view.innerHTML=screens[page]();
+ if(notice){const box=document.createElement('p');box.className='card success';box.setAttribute('role','status');box.textContent=notice;view.prepend(box);notice='';}
+ if(page==='verify'||page==='enroll') bindChallenge();
+ if(focus){window.scrollTo(0,0);view.focus({preventScroll:true});}
 }
-el('pad').onpointerdown = event => {
-  el('pad').setPointerCapture(event.pointerId);
-  start = {x: event.clientX, y: event.clientY, t: now()};
-  swipe = undefined;
-  render();
-};
-el('pad').onpointercancel = () => { start = undefined; };
-el('pad').onpointerup = event => {
-  if (!start) return;
-  const dx = Math.abs(event.clientX - start.x), dy = Math.abs(event.clientY - start.y);
-  const elapsed = Math.max(now() - start.t, 1);
-  if (dx >= 45 && dx > dy) swipe = dx / elapsed;
-  else el('status').textContent = 'Try a longer horizontal swipe.';
-  start = undefined;
-  render();
-};
-el('evaluate').onclick = () => {
-  const profile = [
-    mean(presses.map(({down, up}) => up - down)),
-    mean(presses.slice(1).map(({down}, i) => Math.max(0, down - presses[i].up))),
-    swipe
-  ];
-  if (samples.length < 3) {
-    samples.push(profile);
-    el('status').textContent = samples.length === 3
-      ? 'Enrollment complete. Try a practice transfer.'
-      : samples.length + ' of 3 practice samples saved.';
-  } else {
-    const baseline = profile.map((_, i) => mean(samples.map(sample => sample[i])));
-    const floors = [50, 150, 0.25];
-    const difference = mean(profile.map((value, i) =>
-      Math.abs(value - baseline[i]) / Math.max(baseline[i], floors[i])
-    ));
-    el('status').textContent = difference <= 0.45
-      ? 'Simulated approval · behavior within the demo range.'
-      : 'Extra verification required · behavior outside the demo range.';
-  }
-  clearAttempt();
-};
-el('clear').onclick = () => { clearAttempt(); el('status').textContent = 'Attempt cleared.'; };
-el('reset').onclick = () => {
-  samples.length = 0;
-  el('instruction').textContent = 'Complete three practice samples. Each time, tap 2, 4, 5, 0 on the keypad, then swipe across the confirmation area.';
-  clearAttempt();
-  el('status').textContent = '0 of 3 practice samples saved.';
-};
-render();
+function bindChallenge(){
+ attempt={digits:'',taps:[],swipe:null,downs:new Map()};
+ const gesture=document.getElementById('gesture');
+ let start=null;
+ gesture.onpointerdown=e=>{if(start)return;start={x:e.clientX,y:e.clientY,time:performance.now(),id:e.pointerId};gesture.setPointerCapture(e.pointerId);};
+ gesture.onpointercancel=e=>{if(start?.id===e.pointerId)start=null;};
+ gesture.onpointerup=e=>{
+  if(start?.id!==e.pointerId)return;
+  const dx=e.clientX-start.x,dy=e.clientY-start.y;
+  const elapsed=Math.max(performance.now()-start.time,1);
+  start=null;
+  attempt.swipe=dx>=45&&dx>Math.abs(dy)?dx/elapsed:null;
+  updateChallenge(attempt.swipe?'Swipe captured.':'Try a longer swipe to the right.');
+ };
+ view.querySelectorAll('[data-key]').forEach(key=>{
+  key.onpointerdown=()=>attempt.downs.set(key,performance.now());
+  key.onpointercancel=()=>attempt.downs.delete(key);
+ });
+}
+function updateChallenge(message=''){
+ const digits=document.getElementById('digits'),check=document.getElementById('check');
+ digits.textContent=attempt.digits||'—';
+ document.getElementById('gesture').textContent=attempt.swipe?'Swipe captured ✓':'Swipe right here';
+ document.getElementById('challenge-status').textContent=message;
+ check.disabled=attempt.digits!=='2450'||!attempt.swipe;
+}
+function finishTransaction(name,amount,type){
+ if(type==='debit' && amount>wallet.balance){notice='The wallet has insufficient demo funds.';show('send');return;}
+ const at=new Date().toISOString();
+ currentReceipt={id:'PG-'+Date.now().toString(36).toUpperCase(),name,amount,type,at};
+ wallet.balance+=type==='credit'?amount:-amount;
+ wallet.history.unshift(currentReceipt);
+ write();show('receipt');
+}
+async function check(){
+ if(attempt.digits!=='2450'||!attempt.swipe||busy)return;
+ const measurements=[mean(attempt.taps.map(x=>x.up-x.down)),mean(attempt.taps.slice(1).map((x,i)=>Math.max(0,x.down-attempt.taps[i].up))),attempt.swipe];
+ if(page==='enroll'){
+  wallet.profile.push(measurements);write();
+  if(ready()){
+   notice='Behavior profile is ready.';
+   if(pending)show('verify');else show('security');
+  }else{show('enroll',{keepTransfer:true});}
+  return;
+ }
+ busy=true;
+ view.setAttribute('aria-busy','true');
+ document.querySelectorAll('button').forEach(node=>node.disabled=true);
+ document.getElementById('challenge-status').innerHTML='<span class="spinner" aria-hidden="true"></span> Checking your interaction…';
+ await wait(570);
+ const profile=wallet.profile;
+ const floors=[50,150,.25];
+ const distance=mean(measurements.map((x,i)=>{const base=mean(profile.map(sample=>sample[i]));return Math.abs(x-base)/Math.max(base,floors[i]);}));
+ busy=false;
+ view.removeAttribute('aria-busy');
+ document.querySelectorAll('.nav button').forEach(node=>node.disabled=false);
+ if(distance<=.45)finishTransaction(pending.name,pending.amount,'debit');else show('stepup');
+}
+document.addEventListener('click',e=>{
+ const target=e.target.closest('button');
+ if(!target||busy)return;
+ if(target.dataset.go){show(target.dataset.go);return;}
+ if(target.dataset.receipt){currentReceipt=wallet.history.find(x=>x.id===target.dataset.receipt);if(currentReceipt)show('receipt');return;}
+ if(target.dataset.key!==undefined && attempt.digits.length<4){
+  const down=attempt.downs.get(target);attempt.downs.delete(target);
+  if(down===undefined){updateChallenge('Use the touch or mouse keypad, or choose the demo code during transfer verification.');return;}
+  attempt.taps.push({down,up:performance.now()});
+  attempt.digits+=target.dataset.key;
+  updateChallenge(attempt.digits.length===4&&attempt.digits!=='2450'?'Clear the keypad and enter 2450.':'');
+ }
+ const act=target.dataset.act;
+ if(act==='verify')show(ready()?'verify':'stepup');
+ if(act==='enroll')show('enroll');
+ if(act==='clear'){attempt.digits='';attempt.taps=[];updateChallenge();}
+ if(act==='check')void check();
+ if(act==='cancel'||act==='home')show('home');
+ if(act==='edit'){const old=pending;show('send');document.getElementById('recipient').value=old.name;document.getElementById('send-amount').value=(old.amount/100).toFixed(2);}
+ if(act==='security')show('security');
+ if(act==='stepup')show('stepup');
+ if(act==='resetProfile'&&window.confirm('Remove all three practice samples from this browser?')){wallet.profile=[];write();show('security');}
+});
+document.addEventListener('submit',e=>{
+ if(!['send-form','topup-form','stepup-form'].includes(e.target.id))return;
+ e.preventDefault();
+ const isTop=e.target.id==='topup-form';
+ if(e.target.id==='stepup-form'){
+  if(document.getElementById('demo-code').value.trim()!=='246810'){e.target.querySelector('.status').textContent='Enter the six-digit demo code shown above.';return;}
+  finishTransaction(pending.name,pending.amount,'debit');return;
+ }
+ const cents=Math.round(Number(document.getElementById(isTop?'topup-amount':'send-amount').value)*100);
+ if(!Number.isSafeInteger(cents)||cents<100)return;
+ if(isTop){finishTransaction('Demo wallet top-up',cents,'credit');return;}
+ if(cents>wallet.balance){e.target.querySelector('.status').textContent='Enter an amount within your demo balance.';return;}
+ pending={amount:cents,name:document.getElementById('recipient').value};show('review');
+});
+document.addEventListener('change',e=>{
+ if(e.target.id!=='filter')return;
+ const items=wallet.history.filter(x=>e.target.value==='all'||x.type===e.target.value);
+ document.getElementById('entries').innerHTML=items.map(movement).join('')||'<p class="empty">No matching transactions.</p>';
+});
+view.className='loading';view.setAttribute('aria-busy','true');
+view.innerHTML='<div class="hero"><div class="skeleton" style="width:34%"></div><div class="skeleton" style="width:60%;height:30px"></div></div><div class="card"><div class="skeleton"></div><div class="skeleton" style="width:76%"></div></div><p role="status">Loading demo wallet…</p>';
+setTimeout(()=>{view.className='';view.removeAttribute('aria-busy');if(page==='home')show('home',{focus:false});},320);
 </script>
+</body>
 </html>
