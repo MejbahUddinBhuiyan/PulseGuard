@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PulseGuard | Transfer demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1b2a;color:#f4f8fc;font:16px system-ui;line-height:1.5}main{max-width:580px;padding:30px 20px;margin:auto}h1{margin:0;color:#5fe2c0}section{background:#172d40;padding:20px;border-radius:18px}label,input{display:block;width:100%}input,button{font:inherit;padding:10px;border-radius:9px;border:1px solid #7894aa}input{margin:8px 0}button{background:#5fe2c0;color:#0c1b2a;cursor:pointer;margin:6px 4px 0 0}button:disabled{opacity:.5;cursor:default}#pad{touch-action:none;display:grid;place-items:center;min-height:85px;border:2px dashed #5fe2c0;border-radius:12px;margin:16px 0;text-align:center;user-select:none}#amount{font-size:1.6rem;min-height:2.5rem}.keys{display:grid;grid-template-columns:repeat(3,1fr)}p{margin:10px 0 16px}
+</style>
+<main>
+<h1>PulseGuard</h1>
+<p>Behavioral biometrics for mobile wallets · SDG 8.10</p>
+<section>
+<h2 id="mode">Enroll your tap and swipe pattern</h2>
+<p id="instruction">Complete three practice samples. Each time, tap 2, 4, 5, 0 on the keypad, then swipe across the confirmation area.</p>
+<div id="amount" aria-live="polite">৳ —</div>
+<div class="keys" id="keypad" aria-label="Amount keypad"></div>
+<div id="pad">Swipe horizontally here →</div>
+<button id="evaluate" disabled>Save sample</button>
+<button id="clear">Clear attempt</button>
+<button id="reset">Reset enrollment</button>
+<p id="status" role="status">0 of 3 practice samples saved.</p>
+</section>
+<p>This browser demo uses a fixed practice amount. It handles no real money, PINs, or accounts. Reloading clears the session.</p>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const samples = [];
+let digits = '', presses = [], swipe, start;
+const now = () => performance.now();
+const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
+function render() {
+  const enrolled = samples.length >= 3;
+  el('mode').textContent = enrolled ? 'Evaluate a practice transfer' : 'Enroll your tap and swipe pattern';
+  if (enrolled) el('instruction').textContent = 'Tap 2, 4, 5, 0 and swipe again. Compare the result when the same person or another volunteer takes a turn.';
+  el('amount').textContent = '৳ ' + (digits || '—');
+  el('evaluate').textContent = enrolled ? 'Evaluate transfer' : 'Save sample';
+  el('evaluate').disabled = digits !== '2450' || !swipe;
+  el('pad').textContent = swipe ? 'Swipe captured ✓' : 'Swipe horizontally here →';
+}
+function clearAttempt() {
+  digits = '';
+  presses = [];
+  swipe = start = undefined;
+  render();
+}
+for (const digit of '1234567890') {
+  const button = document.createElement('button');
+  button.textContent = digit;
+  let down;
+  button.onpointerdown = () => { down = now(); };
+  button.onpointercancel = () => { down = undefined; };
+  button.onclick = () => {
+    if (digits.length === 4) return;
+    const up = now();
+    if (down === undefined) {
+      el('status').textContent = 'Use the touch or mouse keypad for this demo.';
+      return;
+    }
+    presses.push({down, up});
+    down = undefined;
+    digits += digit;
+    if (digits.length === 4 && digits !== '2450') el('status').textContent = 'Clear the attempt and enter 2450.';
+    render();
+  };
+  el('keypad').append(button);
+}
+el('pad').onpointerdown = event => {
+  el('pad').setPointerCapture(event.pointerId);
+  start = {x: event.clientX, y: event.clientY, t: now()};
+  swipe = undefined;
+  render();
+};
+el('pad').onpointercancel = () => { start = undefined; };
+el('pad').onpointerup = event => {
+  if (!start) return;
+  const dx = Math.abs(event.clientX - start.x), dy = Math.abs(event.clientY - start.y);
+  const elapsed = Math.max(now() - start.t, 1);
+  if (dx >= 45 && dx > dy) swipe = dx / elapsed;
+  else el('status').textContent = 'Try a longer horizontal swipe.';
+  start = undefined;
+  render();
+};
+el('evaluate').onclick = () => {
+  const profile = [
+    mean(presses.map(({down, up}) => up - down)),
+    mean(presses.slice(1).map(({down}, i) => Math.max(0, down - presses[i].up))),
+    swipe
+  ];
+  if (samples.length < 3) {
+    samples.push(profile);
+    el('status').textContent = samples.length === 3
+      ? 'Enrollment complete. Try a practice transfer.'
+      : samples.length + ' of 3 practice samples saved.';
+  } else {
+    const baseline = profile.map((_, i) => mean(samples.map(sample => sample[i])));
+    const floors = [50, 150, 0.25];
+    const difference = mean(profile.map((value, i) =>
+      Math.abs(value - baseline[i]) / Math.max(baseline[i], floors[i])
+    ));
+    el('status').textContent = difference <= 0.45
+      ? 'Simulated approval · behavior within the demo range.'
+      : 'Extra verification required · behavior outside the demo range.';
+  }
+  clearAttempt();
+};
+el('clear').onclick = () => { clearAttempt(); el('status').textContent = 'Attempt cleared.'; };
+el('reset').onclick = () => {
+  samples.length = 0;
+  el('instruction').textContent = 'Complete three practice samples. Each time, tap 2, 4, 5, 0 on the keypad, then swipe across the confirmation area.';
+  clearAttempt();
+  el('status').textContent = '0 of 3 practice samples saved.';
+};
+render();
+</script>
+</html>
